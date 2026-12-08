@@ -42,3 +42,61 @@ const paragrafo = document.querySelector("#resultado");
 btnLer.addEventListener("click", function() {
     paragrafo.textContent = input.value;
 });
+
+
+const inputIdade = document.querySelector("#inputIdade");
+const btnVerificar = document.querySelector("#btnVerificar");
+const resultadoIdade = document.querySelector("#resultadoIdade");
+
+btnVerificar.addEventListener("click", function() {
+    const valorIdade = Number(inputIdade.value);
+
+    if (valorIdade >= 18) {
+        resultadoIdade.textContent = "Acesso liberado";
+    } else {
+        resultadoIdade.textContent = "Acesso negado";
+    }
+});
+
+
+const btnAddSimples = document.querySelector("#btnAddSimples");
+const listaSimples = document.querySelector("#listaSimples");
+
+btnAddSimples.addEventListener("click", function() {
+    const novoItem = document.createElement("li");
+    novoItem.textContent = "Novo item";
+    listaSimples.appendChild(novoItem);
+});
+
+
+const inputItem = document.querySelector("#inputItem");
+const btnAdicionar = document.querySelector("#btnAdicionar");
+const listaTarefas = document.querySelector("#listaTarefas");
+
+btnAdicionar.addEventListener("click", function() {
+    const texto = inputItem.value.trim();
+
+    if (texto !== "") {
+        const li = document.createElement("li");
+        li.textContent = texto;
+
+        // Extra: ao clicar no próprio item, ele remove-se da tela
+        li.addEventListener("click", function() {
+            li.remove();
+        });
+
+        listaTarefas.appendChild(li);
+        inputItem.value = "";
+    }
+});
+
+
+const formulario = document.querySelector("#meuFormulario");
+const inputNome = document.querySelector("#inputNome");
+const feedbackForm = document.querySelector("#feedbackForm");
+
+formulario.addEventListener("submit", function(event) {
+    event.preventDefault();
+    feedbackForm.textContent = "Confirmação recebida! Olá, " + inputNome.value + ".";
+    formulario.reset();
+});
